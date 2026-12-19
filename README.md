@@ -1,26 +1,23 @@
 # Nebula Ultimate
 
-**Free, Offline, Open and Infinitely Expandable Development Platform**
+A Python desktop prototype for trying local AI agents through a PyQt5 interface. See the [architecture](architecture.md) or explore the [agent implementations](ai_agents/).
 
-## Overview
+## Run from source
 
-Nebula Ultimate is an offline AI-powered development platform with support for
-various AI agents/skills that can be dynamically loaded and used.
+From the project root on Linux, create a virtual environment and install the dependencies. For model-backed features, start your local model server separately.
 
-## Getting Started
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python main.py
+```
 
-1. Install dependencies: `pip install -r requirements.txt`
-2. Run local LLM server (e.g., Ollama with codellama)
-3. Launch the application: `python main.py`
+## Develop an agent
 
-## AI Skills
+Add a trusted Python module with a `respond(prompt)` function to `ai_agents/`. Discovery imports Python code, so review each module before adding it. Restart the application to load changes.
 
-Add skills by dropping `.py` files with a `respond(prompt)` function in the `/ai_agents` folder.
-They appear automatically on next launch.
-
-## Project Structure
-
-See [architecture.md](architecture.md) for details on project structure.
+Run the discovery tests with `python -m unittest tests.test_dynamic_loaders`.
 
 ## Documentation
 
